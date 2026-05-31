@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glow Cosmetics Store</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+body{background:#fff5f7;color:#333;}
+header{background:#ff4d6d;color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+header h1{font-size:22px;}
+nav a{color:white;margin:5px 10px;text-decoration:none;font-weight:bold;}
+.hero{background:linear-gradient(to right,#ff4d6d,#ff8fab);color:white;text-align:center;padding:60px 20px;}
+.hero h2{font-size:32px;margin-bottom:10px;}
+.hero p{font-size:16px;}
+.container{padding:20px;}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{background:white;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1);padding:15px;text-align:center;}
+.card img{width:100%;border-radius:10px;height:180px;object-fit:cover;}
+.card h3{margin:10px 0;}
+.price{color:#ff4d6d;font-weight:bold;}
+button{background:#ff4d6d;color:white;border:none;padding:10px;border-radius:8px;cursor:pointer;margin-top:10px;}
+button:hover{background:#e6004c;}
+.cart{position:fixed;right:20px;bottom:20px;background:#ff4d6d;color:white;padding:15px;border-radius:50px;cursor:pointer;}
+footer{background:#333;color:white;text-align:center;padding:15px;margin-top:30px;}
+@media(max-width:600px){
+.hero h2{font-size:24px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Glow Cosmetics</h1>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h2>Luxury Cosmetics for Everyone</h2>
+<p>Glow with confidence using our premium beauty products</p>
+</section>
+
+<section class="container" id="products">
+<h2 style="text-align:center;margin-bottom:20px;">Our Products</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9" />
+<h3>Lipstick</h3>
+<p class="price">Rs 1200</p>
+<button onclick="addToCart('Lipstick')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348" />
+<h3>Foundation</h3>
+<p class="price">Rs 2500</p>
+<button onclick="addToCart('Foundation')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1612810436541-336d0f2b6c8c" />
+<h3>Perfume</h3>
+<p class="price">Rs 3500</p>
+<button onclick="addToCart('Perfume')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be" />
+<h3>Skincare Kit</h3>
+<p class="price">Rs 4000</p>
+<button onclick="addToCart('Skincare Kit')">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<div class="cart" onclick="viewCart()">
+🛒 Cart (<span id="cartCount">0</span>)
+</div>
+
+<footer id="contact">
+<p>Contact us: glowcosmetics@email.com | WhatsApp: 03XX-XXXXXXX</p>
+</footer>
+
+<script>
+let cart = [];
+function addToCart(product){
+cart.push(product);
+document.getElementById('cartCount').innerText = cart.length;
+alert(product + " added to cart!");
+}
+function viewCart(){
+if(cart.length===0){
+alert("Cart is empty");
+}else{
+alert("Your Cart:\n" + cart.join(", "));
+}
+}
+</script>
+
+</body>
+</html>
